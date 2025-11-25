@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Navidad</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#mensajes">Mensajes</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#video">Video</a>
+    </div>
+</nav>
+
+<header>
+    <h1>🎄 ¡Feliz Navidad, Aprendices! 🎅</h1>
+    <p>Una página creada con cariño para celebrar nuestra formación y unión</p>
+</header>
+
+<section id="inicio" class="section">
+    <h2>Bienvenidos a la Navidad 🎁</h2>
+    <p>
+        Esta página fue creada para desear una Navidad llena de aprendizajes, alegría y unión a todos los aprendices.
+    </p>
+
+    <!-- CARRUSEL -->
+    <div class="carousel">
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+
+        <div class="carousel-container" id="carouselContainer">
+            <img src="imagenes/nav1.jpg" alt="Navidad 1">
+            <img src="imagenes/nav2.jpg" alt="Navidad 2">
+            <img src="imagenes/nav3.jpg" alt="Navidad 3">
+        </div>
+
+        <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+    </div>
+</section>
+
+<section id="mensajes" class="section alt-section">
+    <h2>Mensajes Navideños 🎅✨</h2>
+    <p>
+        La Navidad es un tiempo para agradecer, compartir y sonreír. Te deseamos una época llena de paz,
+        prosperidad y motivación para seguir construyendo tu proyecto de vida.
+    </p>
+    <img src="imagenes/nav4.jpg" alt="Navidad 4" class="section-img">
+</section>
+
+<section id="actividades" class="section">
+    <h2>Actividades Especiales 🎄</h2>
+    <p>Aquí tienes algunas actividades navideñas ideales para compartir con tus compañeros:</p>
+
+    <div class="cards-grid">
+        <div class="card">
+            <img src="imagenes/nav5.jpg" alt="Navidad 5">
+            <h3>Intercambio de cartas</h3>
+            <p>Escribe una carta con buenos deseos para un compañero.</p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/nav6.jpg" alt="Navidad 6">
+            <h3>Decoración del aula</h3>
+            <p>Decoren juntos el ambiente de formación.</p>
+        </div>
+
+        <div class="card">
+            <img src="imagenes/nav7.jpg" alt="Navidad 7">
+            <h3>Concurso de creatividad</h3>
+            <p>Realiza manualidades navideñas usando material reciclado.</p>
+        </div>
+    </div>
+</section>
+
+<section id="video" class="section alt-section">
+    <h2>Video Navideño 🎥</h2>
+    <div class="video-container">
+        <iframe 
+            src="https://www.youtube.com/embed/Asr5saoZvZY?start=28" 
+            title="Video Navideño" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Proyecto Navideño 🎅🎄</p>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">↑</button>
+
+<script>
+let slideIndex = 0;
+
+function moveSlide(n) {
+    const container = document.getElementById("carouselContainer");
+    const slides = container.children.length;
+
+    slideIndex = (slideIndex + n + slides) % slides;
+    container.style.transform = `translateX(-${slideIndex * 100}%)`;
+}
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
